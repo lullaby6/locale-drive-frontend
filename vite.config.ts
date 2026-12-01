@@ -24,8 +24,10 @@ export default defineConfig(({ mode }) => {
       // "?connect" opens the QR code dialog on start (see App.tsx).
       open: '/?connect',
       proxy: {
-        '/api': { target: apiTarget, changeOrigin: true },
-        '/storage': { target: apiTarget, changeOrigin: true },
+        // xfwd sends X-Forwarded-For, so the server can tell the computer running it from other
+        // devices (host-only tools) even though every request reaches it through this proxy.
+        '/api': { target: apiTarget, changeOrigin: true, xfwd: true },
+        '/storage': { target: apiTarget, changeOrigin: true, xfwd: true },
       },
     },
     // Builds to dist/. The locale-drive server repo includes this repo as a submodule and runs

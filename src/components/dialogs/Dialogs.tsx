@@ -10,6 +10,7 @@ import QrDialog from "@/components/dialogs/QrDialog";
 import MoveDialog from "@/components/dialogs/MoveDialog";
 import EntryActionsSheet from "@/components/dialogs/EntryActionsSheet";
 import ShortcutsDialog from "@/components/dialogs/ShortcutsDialog";
+import StorageDialog from "@/components/dialogs/StorageDialog";
 import { useT } from "@/i18n";
 import useGlobalStore from "@/store/global";
 
@@ -158,6 +159,8 @@ export default (): JSX.Element | null => {
 			return <DeleteDialog paths={dialog.paths} onClose={closeDialog} />;
 		case "qr":
 			return <QrDialog onClose={closeDialog} />;
+		case "storage":
+			return <StorageDialog onClose={closeDialog} />;
 		case "shortcuts":
 			return <ShortcutsDialog onClose={closeDialog} />;
 		case "clipboard":

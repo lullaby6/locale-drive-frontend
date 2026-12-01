@@ -67,7 +67,8 @@
     --color-warning: oklch(80% 0.15 80);
     --color-warning-content: oklch(25% 0.06 60);
     --color-error: oklch(68% 0.19 22);
-    --color-error-content: oklch(98% 0.01 25);
+    /* Dark text, like the other status colors here: white on this light red reads poorly. */
+    --color-error-content: oklch(22% 0.06 25);
     --radius-selector: 0.5rem;
     --radius-field: 0.5rem;
     --radius-box: 0.75rem;

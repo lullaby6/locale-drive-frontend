@@ -203,6 +203,25 @@ const en = {
 		networkError: "Can't reach the server. Check your connection.",
 	},
 
+	storage: {
+		change: "Change shared folder",
+		title: "Shared folder",
+		hint: "Choose which folder of this computer is shared. It will be remembered next time.",
+		hostOnly: "Only available on the computer running Locale Drive.",
+		pathLabel: "Folder path",
+		go: "Go",
+		up: "Parent folder",
+		current: "Shared now",
+		noFolders: "No folders here",
+		share: "Share this folder",
+		alreadyShared: "This folder is already shared",
+		missing: (path: string) => `“${path}” doesn't exist.`,
+		create: "Create and share it",
+		changed: (path: string) => `Now sharing “${path}”`,
+		changedRemote: "The shared folder was changed on the host computer",
+		home: "Home",
+	},
+
 	qr: {
 		title: "Connect another device",
 		hint: "Scan this code with a phone or tablet connected to the same Wi-Fi network.",
@@ -280,6 +299,10 @@ const en = {
 		ROOT_PROTECTED: () => "The storage folder itself cannot be changed",
 		NOTHING_SELECTED: () => "Nothing selected",
 		FILE_TOO_LARGE: (params: { max?: number }) => `File is too large. The max upload size is ${formatBytes(params.max ?? 0)}`,
+		NOT_HOST: () => "Only available on the computer running Locale Drive",
+		PATH_NOT_ABSOLUTE: () => "Write the full path of the folder (for example C:\Users\you\Shared or /home/you/shared)",
+		FOLDER_MISSING: (params: { path?: string }) => `“${params.path}” doesn't exist`,
+		FOLDER_FORBIDDEN: (params: { path?: string }) => `No permission to use “${params.path}”`,
 		CLIPBOARD_TOO_LONG: (params: { max?: number }) => `Text is too long (max ${params.max ?? 0} characters)`,
 	},
 };

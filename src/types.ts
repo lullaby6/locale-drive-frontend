@@ -30,6 +30,23 @@ export interface StorageStats {
 export interface ServerInfo {
 	url: string;
 	maxUploadBytes: number;
+	/** True on the computer running the server (host-only tools are shown there only). */
+	isHost: boolean;
+	/** Absolute path of the shared folder. */
+	storagePath: string;
+}
+
+export interface HostFolder {
+	name: string;
+	path: string;
+}
+
+export interface HostFolderListing {
+	path: string;
+	parent: string | null;
+	folders: HostFolder[];
+	roots: (HostFolder & { kind: "home" | "drive" })[];
+	current: string;
 }
 
 export interface SharedClipboard {
@@ -61,4 +78,5 @@ export type Dialog =
 	| { kind: "entryActions"; entry: Entry }
 	| { kind: "qr" }
 	| { kind: "shortcuts" }
+	| { kind: "storage" }
 	| { kind: "clipboard" };

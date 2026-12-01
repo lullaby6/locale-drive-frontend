@@ -1,0 +1,13 @@
+:root {
+    --toaster-radius: var(--radius-box);
+    --toaster-default-bg: var(--color-base-content);
+    --toaster-default-fg: var(--color-base-100);
+    --toaster-info-bg: var(--color-info);
+    --toaster-info-fg: var(--color-info-content);
+    --toaster-success-bg: var(--color-success);
+    --toaster-success-fg: var(--color-success-content);
+    --toaster-warning-bg: var(--color-warning);
+    --toaster-warning-fg: var(--color-warning-content);
+    --toaster-error-bg: var(--color-error);
+    --toaster-error-fg: var(--color-error-content);
+}

@@ -1,8 +1,12 @@
 import { useEffect, useRef } from "react";
 
-import { ToastContainer } from "react-toastify";
 import { Tooltip } from "react-tooltip";
+// Order matters: the toaster styles override react-toastify's, and the daisyUI file maps its colors to the theme.
 import "react-toastify/dist/ReactToastify.css";
+import "@/components/utils/toaster/toaster.css";
+import "@/components/utils/toaster/toaster-daisyui.css";
+
+import Toaster from "@/components/utils/toaster/Toaster";
 
 import Header from "@/components/Header";
 import Toolbar from "@/components/Toolbar";
@@ -123,7 +127,7 @@ export default () => {
 
 			{!everConnected && connection === "offline" && <OfflineView />}
 
-			<ToastContainer position="bottom-right" autoClose={3000} pauseOnHover closeOnClick theme="colored" />
+			<Toaster />
 		</main>
 	);
 };

@@ -49,6 +49,14 @@ export default function useServerEvents() {
 				fetchStats();
 			});
 
+			source.addEventListener("storage", event => {
+				try {
+					useGlobalStore.getState().storageChanged((JSON.parse((event as MessageEvent).data) as { path: string }).path);
+				} catch {
+					// ignore malformed events
+				}
+			});
+
 			source.addEventListener("clipboard", event => {
 				try {
 					receiveClipboard(JSON.parse((event as MessageEvent).data) as SharedClipboard);
