@@ -205,6 +205,25 @@ const es: Translations = {
 		networkError: "No se puede llegar al servidor. Revisa tu conexión.",
 	},
 
+	storage: {
+		change: "Cambiar carpeta compartida",
+		title: "Carpeta compartida",
+		hint: "Elige qué carpeta de esta computadora se comparte. Se recordará la próxima vez.",
+		hostOnly: "Solo disponible en la computadora donde corre Locale Drive.",
+		pathLabel: "Ruta de la carpeta",
+		go: "Ir",
+		up: "Carpeta superior",
+		current: "Compartida ahora",
+		noFolders: "No hay carpetas aquí",
+		share: "Compartir esta carpeta",
+		alreadyShared: "Esta carpeta ya está compartida",
+		missing: (path: string) => `“${path}” no existe.`,
+		create: "Crearla y compartirla",
+		changed: (path: string) => `Ahora se comparte “${path}”`,
+		changedRemote: "Se cambió la carpeta compartida desde la computadora",
+		home: "Inicio",
+	},
+
 	qr: {
 		title: "Conectar otro dispositivo",
 		hint: "Escanea este código con un celular o tablet conectado a la misma red Wi-Fi.",
@@ -282,6 +301,10 @@ const es: Translations = {
 		NOTHING_SELECTED: () => "No hay nada seleccionado",
 		FILE_TOO_LARGE: (params: { max?: number }) =>
 			`El archivo es demasiado grande. El tamaño máximo de subida es ${formatBytes(params.max ?? 0)}`,
+		NOT_HOST: () => "Solo disponible en la computadora donde corre Locale Drive",
+		PATH_NOT_ABSOLUTE: () => "Escribe la ruta completa de la carpeta (por ejemplo C:\Users\tu\Compartido o /home/tu/compartido)",
+		FOLDER_MISSING: (params: { path?: string }) => `“${params.path}” no existe`,
+		FOLDER_FORBIDDEN: (params: { path?: string }) => `No hay permiso para usar “${params.path}”`,
 		CLIPBOARD_TOO_LONG: (params: { max?: number }) => `El texto es demasiado largo (máx. ${params.max ?? 0} caracteres)`,
 	},
 };

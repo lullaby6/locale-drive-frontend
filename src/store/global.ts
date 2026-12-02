@@ -130,10 +130,25 @@ interface GlobalState {
 	fetchStats: () => Promise<void>;
 	saveClipboard: (text: string) => Promise<boolean>;
 	receiveClipboard: (clipboard: SharedClipboard) => void;
+	/** Host only: share another folder. Resolves to "missing" when it doesn't exist (and `create` is false). */
+	changeStorage: (path: string, create?: boolean) => Promise<"ok" | "missing" | "error">;
+	/** The server switched the shared folder (from this tab or the host): go back to its root. */
+	storageChanged: (path: string) => void;
 }
 
 let requestId = 0;
 let uploadId = 0;
+/**
+ * Folder this tab is switching to, so its own change doesn't also show the "changed on the host"
+ * toast. Set before the request: the server's broadcast can arrive before its HTTP response.
+ */
+let ownStorageChange: string | null = null;
+
+/** Paths compared like the host does (Windows paths are case-insensitive, trailing slashes ignored). */
+function samePath(a: string | null | undefined, b: string | null | undefined) {
+	const normalize = (value: string) => value.replace(/[\\/]+$/, "").toLowerCase();
+	return a != null && b != null && normalize(a) === normalize(b);
+}
 
 const useGlobalStore = create<GlobalState>((set, get) => {
 	async function withLoading(fn: () => Promise<void>) {
@@ -505,6 +520,40 @@ const useGlobalStore = create<GlobalState>((set, get) => {
 			}),
 
 		receiveClipboard: clipboard => set({ clipboard }),
+
+		changeStorage: async (path, create = false) => {
+			set({ loading: true });
+			ownStorageChange = path;
+
+			try {
+				const result = await api.changeStorage(path, create);
+				ownStorageChange = result.path;
+				toast.success(getT().storage.changed(result.path));
+				get().storageChanged(result.path);
+				return "ok";
+			} catch (error: any) {
+				if (error?.response?.data?.code === "FOLDER_MISSING") return "missing";
+				toast.error(getAxiosRequestErrorMessage(error));
+				return "error";
+			} finally {
+				set({ loading: false });
+			}
+		},
+
+		storageChanged: path => {
+			const info = get().info;
+
+			// Already applied (the server's broadcast also reaches the tab that made the change).
+			if (samePath(info?.storagePath, path)) return;
+			if (!samePath(ownStorageChange, path)) toast.info(getT().storage.changedRemote, { toastId: "storage-changed" });
+
+			set({ info: info ? { ...info, storagePath: path } : info, selected: [], preview: null, cursor: null, anchor: null });
+
+			if (get().dir === "") get().refresh();
+			else get().navigate("");
+
+			get().fetchStats();
+		},
 	};
 });
 

@@ -59,25 +59,46 @@ export default (): JSX.Element => {
 	const openFolder = useGlobalStore(state => state.openFolder);
 	const openDialog = useGlobalStore(state => state.openDialog);
 	const hasClipboard = useGlobalStore(state => state.clipboard.text !== "");
+	const isHost = useGlobalStore(state => state.info?.isHost ?? false);
 
 	return (
 		<header className="flex flex-col gap-4 p-4 rounded-box border border-subtle bg-base-100">
 			<div className="flex flex-col sm:flex-row justify-between items-center gap-3">
-				<div className="w-full sm:w-auto sm:flex-1 min-w-0 sm:max-w-fit flex items-center gap-3 pr-3 rounded-field border border-subtle bg-base-200 overflow-hidden">
-					<button
-						className="btn btn-primary rounded-r-none"
-						onClick={openFolder}
-						disabled={loading}
-						data-tooltip-id="tooltip"
-						data-tooltip-content={t.header.openTooltip}
-					>
-						<Icon icon="tabler:folder-share" width="1em" height="1em" className="text-xl" />
-						{t.common.open}
-					</button>
+				{/* "Open" and "Change" act on the server computer, so other devices only see the path. */}
+				<div
+					className={`w-full sm:w-auto sm:flex-1 min-w-0 sm:max-w-fit flex items-center gap-3 rounded-field border border-subtle bg-base-200 overflow-hidden ${isHost ? "" : "pl-3 pr-3 min-h-10"}`}
+				>
+					{isHost ? (
+						<button
+							className="btn btn-primary rounded-r-none"
+							onClick={openFolder}
+							disabled={loading}
+							data-tooltip-id="tooltip"
+							data-tooltip-content={t.header.openTooltip}
+						>
+							<Icon icon="tabler:folder-share" width="1em" height="1em" className="text-xl" />
+							{t.common.open}
+						</button>
+					) : (
+						<Icon icon="tabler:folder" width="1em" height="1em" className="shrink-0 text-lg opacity-60" />
+					)}
 
-					<p className="text-sm font-medium truncate" title={realPath}>
+					<p className="grow text-sm font-medium truncate" title={realPath}>
 						{realPath}
 					</p>
+
+					{isHost && (
+						<button
+							onClick={() => openDialog({ kind: "storage" })}
+							disabled={loading}
+							className="btn btn-ghost btn-square rounded-l-none shrink-0"
+							aria-label={t.storage.change}
+							data-tooltip-id="tooltip"
+							data-tooltip-content={t.storage.change}
+						>
+							<Icon icon="tabler:folder-cog" width="1em" height="1em" className="text-xl" />
+						</button>
+					)}
 				</div>
 
 				{/* Desktop: separate icon buttons. */}

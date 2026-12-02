@@ -1,6 +1,6 @@
 import axios from "axios";
 
-import type { Entry, Order, ServerInfo, SharedClipboard, SortBy, StorageStats } from "@/types";
+import type { Entry, HostFolderListing, Order, ServerInfo, SharedClipboard, SortBy, StorageStats } from "@/types";
 
 // Relative on purpose: the page is served by the same Express server it talks to,
 // and in dev Vite proxies these paths (see vite.config.ts).
@@ -151,6 +151,16 @@ export async function getStats() {
 
 export async function getInfo() {
 	return (await axios.get<ServerInfo>(`${API}/info`)).data;
+}
+
+/** Host only: folders of any path on the server computer (no path = around the current shared folder). */
+export async function getHostFolders(path?: string) {
+	return (await axios.get<HostFolderListing>(`${API}/host/folders`, { params: path ? { path } : {} })).data;
+}
+
+/** Host only: share another folder of the server computer (remembered for the next start). */
+export async function changeStorage(path: string, create = false) {
+	return (await axios.put<{ path: string }>(`${API}/host/storage`, { path, create })).data;
 }
 
 export async function getClipboard() {
